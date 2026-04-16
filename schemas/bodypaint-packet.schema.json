@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bodypaint.ai/schemas/bodypaint-packet.schema.json",
+  "title": "BodyPaint Input Packet V0.1",
+  "type": "object",
+  "required": ["export_contract_version", "sample_id", "package_id", "source_model", "expected_outputs"],
+  "properties": {
+    "export_contract_version": { "const": "toy-yard-bodypaint-0.1" },
+    "sample_id": { "type": "string" },
+    "package_id": { "type": "string" },
+    "source_model": { "type": "object" },
+    "expected_outputs": {
+      "type": "object",
+      "required": ["normalized_glb", "painted_glb", "analysis_json"],
+      "properties": {
+        "normalized_glb": { "type": "string" },
+        "painted_glb": { "type": "string" },
+        "analysis_json": { "type": "string" },
+        "engineering_mask": { "type": "string" },
+        "manual_overrides": { "type": "string" }
+      }
+    }
+  }
+}
+

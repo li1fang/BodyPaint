@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bodypaint.ai/schemas/bodypaint-analysis.schema.json",
+  "title": "BodyPaint Analysis V0.1",
+  "type": "object",
+  "required": ["version", "bounds", "centroid", "canonical_axes", "confidence", "partitions", "outputs"],
+  "properties": {
+    "version": { "const": "0.1" },
+    "bounds": {
+      "type": "object",
+      "required": ["min", "max", "center", "size"],
+      "properties": {
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" },
+        "center": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "centroid": { "$ref": "#/$defs/vec3" },
+    "canonical_axes": {
+      "type": "object",
+      "required": ["up", "right", "front"],
+      "properties": {
+        "up": { "$ref": "#/$defs/vec3" },
+        "right": { "$ref": "#/$defs/vec3" },
+        "front": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": ["up", "right", "front"],
+      "properties": {
+        "up": { "type": "number", "minimum": 0, "maximum": 1 },
+        "right": { "type": "number", "minimum": 0, "maximum": 1 },
+        "front": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "partitions": { "type": "array" },
+    "outputs": { "type": "object" }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }],
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}
+

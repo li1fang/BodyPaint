@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BodyPaint Viewer</title>
+  </head>
+  <body>
+    <main id="app">
+      <section id="viewport" aria-label="BodyPaint 3D viewport"></section>
+      <aside id="panel" aria-label="BodyPaint debug panel">
+        <h1>BodyPaint V0.1</h1>
+        <p id="status">Waiting for packet.</p>
+        <dl id="metadata"></dl>
+        <div class="controls">
+          <label><input id="toggle-grid" type="checkbox" checked /> Grid</label>
+          <label><input id="toggle-box" type="checkbox" checked /> Bounds</label>
+          <label><input id="toggle-planes" type="checkbox" checked /> Split planes</label>
+          <label><input id="toggle-original" type="checkbox" /> Original material</label>
+        </div>
+        <div class="buttons">
+          <button id="flip-up" type="button">Flip Up</button>
+          <button id="flip-right" type="button">Flip Right</button>
+          <button id="flip-front" type="button">Flip Front</button>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
