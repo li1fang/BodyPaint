@@ -40,3 +40,6 @@ http://localhost:5173/?registry=C:\path\to\bodypaint_packet_registry.json
 http://localhost:5173/?manifest=C:\path\to\bodypaint_input_manifest.json
 ```
 
+## License
+
+Apache-2.0.
